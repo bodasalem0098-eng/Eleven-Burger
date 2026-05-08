@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eleven Burger | أيلفن برجر</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            blue: '#0A3C4D',
+                            teal: '#1FB3C1',
+                            light: '#F0F4F8',
+                            dark: '#0A192F',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        premium: '0 10px 30px -5px rgba(10, 60, 77, 0.1), 0 4px 12px -2px rgba(10, 60, 77, 0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        [x-cloak] { display: none !important; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        body { background-color: #F0F4F8; color: #0A192F; font-family: 'Cairo', sans-serif; }
+        .glass { background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.4); }
+    </style>
+</head>
+<body x-data="burgerApp()" x-cloak>
+
+    <!-- Notification -->
+    <div class="fixed top-20 left-1/2 -translate-x-1/2 z-[100] w-full max-w-xs px-4 pointer-events-none">
+        <template x-if="notification.show">
+            <div class="bg-brand-blue text-white py-3 px-6 rounded-2xl shadow-2xl flex items-center gap-3 animate__animated animate__fadeInDown">
+                <div class="bg-brand-teal p-1 rounded-full">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                </div>
+                <span class="font-bold text-sm" x-text="notification.message"></span>
+            </div>
+        </template>
+    </div>
+
+    <!-- Landing Page -->
+    <div x-show="view === 'landing'" class="relative min-h-screen flex flex-col items-center justify-center p-6 bg-white overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-full opacity-5 pointer-events-none">
+            <div class="absolute top-10 left-10 w-64 h-64 border-[40px] border-brand-teal rounded-full blur-3xl"></div>
+            <div class="absolute bottom-10 right-10 w-96 h-96 border-[60px] border-brand-blue rounded-full blur-3xl"></div>
+        </div>
+
+        <div class="relative z-10 mb-12 animate__animated animate__zoomIn">
+            <div class="relative p-6 rounded-[40px] bg-white shadow-premium border border-brand-light">
+                <img src="https://res.cloudinary.com/do0u3he16/image/upload/v1778275904/Picsart_26-05-09_00-30-51-303_dlxwxr.png" class="w-40 h-40 object-contain">
+                <div class="absolute -bottom-4 left-1/2 -translate-x-1/2 bg-brand-blue text-white px-6 py-1 rounded-full text-[10px] font-black tracking-[0.2em]">EST. 2024</div>
+            </div>
+        </div>
+
+        <div class="text-center z-10 mb-12 animate__animated animate__fadeInUp">
+            <h1 class="text-4xl font-black mb-3 text-brand-blue tracking-tight">ELEVEN <span class="text-brand-teal">11</span> BURGER</h1>
+            <p class="text-brand-blue/40 text-lg font-bold">طعم الفخامة في كل قضمة</p>
+        </div>
+
+        <div class="grid gap-5 w-full max-w-sm z-10">
+            <button @click="view = 'menu'" class="flex items-center justify-between px-8 py-5 rounded-[24px] bg-brand-blue text-white shadow-xl shadow-brand-blue/20 group animate__animated animate__fadeInUp" style="animation-delay: 0.1s">
+                <div class="flex items-center gap-5">
+                    <svg class="w-6 h-6 text-brand-teal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                    <span class="text-lg font-black">اطلب الان</span>
+                </div>
+                <svg class="w-5 h-5 text-white/20 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+
+            <button @click="window.open('https://www.tiktok.com/@eleven11.burge', '_blank')" class="flex items-center justify-between px-8 py-5 rounded-[24px] bg-white border border-brand-light text-brand-blue shadow-premium group animate__animated animate__fadeInUp" style="animation-delay: 0.2s">
+                <div class="flex items-center gap-5">
+                    <svg class="w-6 h-6 text-brand-blue/30 group-hover:text-brand-teal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+                    <span class="text-lg font-black">تابعنا على المنصات</span>
+                </div>
+                <svg class="w-5 h-5 text-brand-blue/10 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+
+            <button @click="showHours = true" class="flex items-center justify-between px-8 py-5 rounded-[24px] bg-white border border-brand-light text-brand-blue shadow-premium group animate__animated animate__fadeInUp" style="animation-delay: 0.3s">
+                <div class="flex items-center gap-5">
+                    <svg class="w-6 h-6 text-brand-blue/30 group-hover:text-brand-teal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    <span class="text-lg font-black">مواعيد العمل</span>
+                </div>
+                <svg class="w-5 h-5 text-brand-blue/10 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+
+            <button @click="window.open('https://maps.app.goo.gl/EdbarKCz4jbcwc5s7', '_blank')" class="flex items-center justify-between px-8 py-5 rounded-[24px] bg-white border border-brand-light text-brand-blue shadow-premium group animate__animated animate__fadeInUp" style="animation-delay: 0.4s">
+                <div class="flex items-center gap-5">
+                    <svg class="w-6 h-6 text-brand-blue/30 group-hover:text-brand-teal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    <span class="text-lg font-black">اللوكشين</span>
+                </div>
+                <svg class="w-5 h-5 text-brand-blue/10 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+        </div>
+
+        <div class="mt-16 text-center z-10 opacity-30">
+            <p class="text-[10px] font-black text-brand-blue uppercase tracking-[0.3em] mb-2">Location</p>
+            <p class="text-sm font-bold text-brand-blue">حي الحرازات، JAZA7728، 7728</p>
+        </div>
+    </div>
+
+    <!-- Menu Page -->
+    <div x-show="view === 'menu'" class="min-h-screen bg-white">
+        <header class="sticky top-0 z-40 bg-white/80 backdrop-blur-md px-6 py-4 flex items-center justify-between border-b border-brand-teal/10 shadow-sm">
+            <button @click="view = 'landing'" class="p-2 rounded-full hover:bg-brand-light transition-colors text-brand-blue">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+            <div class="flex flex-col items-center">
+                <img src="https://res.cloudinary.com/do0u3he16/image/upload/v1778275904/Picsart_26-05-09_00-30-51-303_dlxwxr.png" class="h-10 object-contain">
+                <span class="text-[10px] font-bold text-brand-blue mt-1 uppercase">Eleven Burger</span>
+            </div>
+            <button @click="showCart = true" class="relative p-2 rounded-full hover:bg-brand-light transition-colors text-brand-blue">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+                <span x-show="cartItemsCount() > 0" class="absolute -top-1 -right-1 bg-brand-teal text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center border-2 border-white shadow-sm" x-text="cartItemsCount()"></span>
+            </button>
+        </header>
+
+        <div class="sticky top-[73px] z-30 bg-white py-4 overflow-x-auto no-scrollbar whitespace-nowrap px-6 border-b border-brand-light">
+            <div class="flex gap-4">
+                <template x-for="cat in categories" :key="cat.id">
+                    <button @click="activeCategory = cat.id" class="pb-2 px-1 transition-all duration-300 relative font-bold text-sm" :class="activeCategory === cat.id ? 'text-brand-teal' : 'text-brand-blue/40 hover:text-brand-blue/70'">
+                        <span x-text="cat.name"></span>
+                        <div x-show="activeCategory === cat.id" class="absolute bottom-0 left-0 right-0 h-0.5 bg-brand-teal rounded-full animate__animated animate__fadeIn"></div>
+                    </button>
+                </template>
+            </div>
+        </div>
+
+        <div class="px-6 pt-8 pb-2 flex justify-between items-end max-w-5xl mx-auto">
+            <h2 class="text-4xl font-extrabold text-brand-blue tracking-widest opacity-10 uppercase">Menu</h2>
+            <h2 class="text-3xl font-extrabold text-brand-blue">منيو</h2>
+        </div>
+
+        <main class="px-6 py-4 grid gap-x-12 gap-y-8 max-w-5xl mx-auto pb-32">
+            <template x-for="item in filteredItems()" :key="item.id">
+                <div class="mb-8 border-b border-brand-light pb-6 last:border-0 animate__animated animate__fadeInUp">
+                    <div class="flex justify-between items-start mb-2">
+                        <div class="flex-1">
+                            <h3 class="text-xl font-black text-brand-blue mb-1" x-text="item.name"></h3>
+                            <p x-show="item.description" class="text-[13px] text-brand-blue/60 leading-relaxed max-w-xs mb-3" x-text="item.description"></p>
+                        </div>
+                        <div x-show="item.price" class="text-right">
+                            <span class="text-lg font-black text-brand-blue"><span x-text="item.price"></span> <span class="text-xs">ريال</span></span>
+                        </div>
+                    </div>
+
+                    <div x-show="item.sizes" class="flex flex-wrap gap-4 mt-4">
+                        <template x-for="(size, idx) in item.sizes" :key="idx">
+                            <button @click="addToCart(item, size, false)" class="flex flex-col items-center group">
+                                <div class="relative mb-2">
+                                    <img src="https://cdn-icons-png.flaticon.com/512/3075/3075977.png" class="w-10 h-10 transition-transform hover:scale-110 active:scale-95" :class="idx === 3 ? 'scale-125' : idx === 2 ? 'scale-115' : idx === 1 ? 'scale-105' : 'scale-90'">
+                                    <div class="absolute -top-1 -right-1 bg-brand-teal text-white w-5 h-5 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M12 6v12M6 12h12"/></svg>
+                                    </div>
+                                </div>
+                                <span class="text-[12px] font-black text-brand-blue" x-text="size.label"></span>
+                                <span class="text-[10px] font-bold text-brand-teal"><span x-text="size.price"></span> ر.س</span>
+                            </button>
+                        </template>
+                        <div x-show="item.mealPrice" class="pt-2 w-full flex items-center justify-between">
+                           <span class="text-xs font-bold text-red-500">تبغى وجبة؟</span>
+                           <span class="text-xs font-bold text-red-500">زودها <span x-text="item.mealPrice"></span> ريال</span>
+                        </div>
+                    </div>
+
+                    <div x-show="!item.sizes" class="mt-2">
+                        <button @click="addToCart(item)" class="flex items-center gap-2 bg-brand-light hover:bg-brand-teal/10 text-brand-blue font-bold text-xs py-2 px-4 rounded-full transition-colors">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+                            إضافة للطلب
+                        </button>
+                    </div>
+                </div>
+            </template>
+        </main>
+
+        <!-- Floating Cart Summary -->
+        <div x-show="cartItemsCount() > 0 && !showCart" class="fixed bottom-6 left-6 right-6 z-40 animate__animated animate__slideInUp">
+            <button @click="showCart = true" class="w-full bg-brand-blue text-white py-4 px-6 rounded-3xl shadow-premium flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="bg-brand-teal w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold" x-text="cartItemsCount()"></div>
+                    <span class="font-bold">عرض السلة</span>
+                </div>
+                <span class="font-black text-lg"><span x-text="calculateTotal()"></span> ريال</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Cart Drawer -->
+    <div x-show="showCart" class="fixed inset-0 z-50 overflow-hidden" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-transition:leave="transition ease-in duration-200" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0">
+        <div class="absolute inset-0 bg-brand-dark/40 backdrop-blur-sm" @click="showCart = false"></div>
+        <div class="absolute top-0 bottom-0 right-0 w-full max-w-md bg-white shadow-2xl flex flex-col" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="translate-x-full" x-transition:enter-end="translate-x-0" x-transition:leave="transition ease-in duration-200" x-transition:leave-start="translate-x-0" x-transition:leave-end="translate-x-full">
+            <div class="p-6 border-b border-brand-light flex items-center justify-between">
+                <h2 class="text-2xl font-black text-brand-blue flex items-center gap-3">
+                    <svg class="w-6 h-6 text-brand-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M16 11V7a4 4 0 0 0-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+                    سلة الطلبات
+                </h2>
+                <button @click="showCart = false" class="p-2 hover:bg-brand-light rounded-full text-brand-blue">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <!-- Order Type Tabs -->
+            <div class="p-4 grid grid-cols-2 gap-2 bg-brand-light/50 m-6 rounded-2xl">
+                 <button @click="orderType = 'pickup'" class="flex items-center justify-center gap-2 py-3 rounded-xl transition-all font-bold text-sm" :class="orderType === 'pickup' ? 'bg-white text-brand-blue shadow-sm' : 'text-brand-blue/40'">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                    استلام فرع
+                 </button>
+                 <button @click="orderType = 'delivery'" class="flex items-center justify-center gap-2 py-3 rounded-xl transition-all font-bold text-sm" :class="orderType === 'delivery' ? 'bg-white text-brand-blue shadow-sm' : 'text-brand-blue/40'">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polyline points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                    توصيل
+                 </button>
+            </div>
+
+            <div class="flex-1 overflow-y-auto px-6 py-4 no-scrollbar">
+                <!-- Name and Notes Fields -->
+                <div class="mb-8 space-y-4">
+                    <div>
+                        <label class="block text-xs font-black text-brand-blue/30 uppercase tracking-widest mb-2">اسم العميل</label>
+                        <input type="text" x-model="customerName" placeholder="ادخل اسمك هنا..." class="w-full bg-brand-light border-none rounded-2xl py-4 px-6 font-bold text-brand-blue focus:ring-2 focus:ring-brand-teal transition-all outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-black text-brand-blue/30 uppercase tracking-widest mb-2">ملاحظات الطلب</label>
+                        <textarea x-model="orderNotes" placeholder="اي اضافات او ملاحظات؟" class="w-full bg-brand-light border-none rounded-2xl py-4 px-6 font-bold text-brand-blue focus:ring-2 focus:ring-brand-teal transition-all outline-none h-24 resize-none"></textarea>
+                    </div>
+                </div>
+
+                <template x-if="cart.length === 0">
+                    <div class="flex flex-col items-center justify-center h-full text-brand-blue/30 space-y-4">
+                        <svg class="w-16 h-16 opacity-20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M16 11V7a4 4 0 0 0-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+                        <p class="font-bold">السلة فارغة، جرب برجر أيلفن!</p>
+                    </div>
+                </template>
+
+                <div class="space-y-6">
+                    <template x-for="item in cart" :key="item.cartId">
+                        <div class="flex gap-4">
+                            <div class="flex-1">
+                                <div class="flex justify-between items-start mb-1">
+                                    <h4 class="font-bold text-brand-blue" x-text="item.name"></h4>
+                                    <span class="font-black text-brand-teal"><span x-text="itemTotal(item)"></span> ريال</span>
+                                </div>
+                                <div class="flex flex-col gap-1">
+                                   <span x-show="item.selectedSize" class="text-[10px] text-brand-blue/40 font-bold">الحجم: <span x-text="item.selectedSize?.label"></span></span>
+                                   <span x-show="item.isMeal" class="text-[10px] text-red-500 font-bold">+ وجبة</span>
+                                </div>
+                                <div class="flex items-center gap-4 mt-3">
+                                    <div class="flex items-center bg-brand-light rounded-full p-1">
+                                        <button @click="updateQty(item.cartId, -1)" class="w-8 h-8 flex items-center justify-center hover:bg-white rounded-full transition-colors">
+                                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4"/></svg>
+                                        </button>
+                                        <span class="w-8 text-center font-black text-brand-blue" x-text="item.quantity"></span>
+                                        <button @click="updateQty(item.cartId, 1)" class="w-8 h-8 flex items-center justify-center hover:bg-white rounded-full transition-colors">
+                                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v12M6 12h12"/></svg>
+                                        </button>
+                                    </div>
+                                    <button @click="removeFromCart(item.cartId)" class="text-red-500 hover:bg-red-50 p-2 rounded-full transition-colors">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-4v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </div>
+
+            <div x-show="cart.length > 0" class="p-6 border-t border-brand-light bg-brand-light/20">
+                <div class="space-y-2 mb-6">
+                    <div class="flex justify-between text-sm text-brand-blue/60 font-bold">
+                        <span>المجموع الفرعي</span>
+                        <span><span x-text="calculateSubtotal()"></span> ريال</span>
+                    </div>
+                    <div x-show="orderType === 'delivery'" class="flex justify-between text-sm text-brand-blue/60 font-bold">
+                        <span>حق التوصيل</span>
+                        <span>10 ريال</span>
+                    </div>
+                    <div class="flex justify-between text-lg text-brand-blue font-black pt-2 border-t border-brand-blue/5">
+                        <span>الإجمالي</span>
+                        <span class="text-brand-teal"><span x-text="calculateTotal()"></span> ريال</span>
+                    </div>
+                </div>
+
+                <button @click="sendToWhatsApp()" class="w-full bg-brand-blue text-white py-4 rounded-2xl flex items-center justify-center gap-3 font-black text-lg shadow-lg hover:scale-[1.02] active:scale-[0.98] transition-all">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2l-11 11"/></svg>
+                    إرسال الطلب عبر واتساب
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hours Modal -->
+    <div x-show="showHours" class="fixed inset-0 z-50 flex items-center justify-center p-6 bg-brand-dark/30 backdrop-blur-md" x-transition>
+        <div class="w-full max-w-md bg-white rounded-[40px] p-10 relative shadow-2xl border border-brand-light" @click.away="showHours = false">
+            <button @click="showHours = false" class="absolute top-6 left-6 p-2 rounded-full hover:bg-brand-light transition-colors text-brand-blue">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7"/></svg>
+            </button>
+            <div class="text-center mb-10">
+                <svg class="w-12 h-12 text-brand-teal mx-auto mb-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <h2 class="text-3xl font-black text-brand-blue">مواعيد العمل</h2>
+            </div>
+            <div class="space-y-4">
+                <template x-for="item in workingHours" :key="item.day">
+                    <div class="flex justify-between items-center py-3 border-b border-brand-light last:border-0">
+                        <span class="font-extrabold text-brand-blue" x-text="item.day"></span>
+                        <span class="text-brand-blue/50 font-bold text-sm tracking-tighter" x-text="item.hours"></span>
+                    </div>
+                </template>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function burgerApp() {
+            return {
+                view: 'landing',
+                showHours: false,
+                activeCategory: 'camel',
+                showCart: false,
+                orderType: 'pickup',
+                notification: { show: false, message: '' },
+                cart: [],
+                customerName: '',
+                orderNotes: '',
+                categories: [
+                    { id: 'camel', name: 'البرجر الحاشي' },
+                    { id: 'angus', name: 'برجر أنجوس' },
+                    { id: 'chicken', name: 'برجر الدجاج' },
+                    { id: 'sides', name: 'الأصناف الجانبية' },
+                    { id: 'sauces', name: 'الصوصات والإضافات' },
+                    { id: 'desserts', name: 'حلويات' },
+                    { id: 'drinks', name: 'المشروبات' },
+                ],
+                menuItems: [
+                    { id: 'camel-1', name: 'برجر حاشي', description: 'لحم حاشي مشوي مع تتبيلة مميزة، يُقدم مع جبنة شيدر وصوص خاص داخل خبز طازج.', sizes: [{ label: '1×1', price: 15 }, { label: '2×2', price: 21 }, { label: '3×3', price: 27 }, { label: '4×4', price: 33 }], mealPrice: 6, category: 'camel' },
+                    { id: 'angus-1', name: 'برجر أنجوس', description: 'لحم بقري مشوي مع تتبيلة مميزة، يُقدم مع جبنة شيدر وصوص خاص داخل خبز طازج.', sizes: [{ label: '1×1', price: 10 }, { label: '2×2', price: 16 }, { label: '3×3', price: 22 }, { label: '4×4', price: 28 }], mealPrice: 6, category: 'angus' },
+                    { id: 'chicken-crispy', name: 'برجر كرسبي', description: 'برجر دجاج كرسبي مقرمش داخل خبز طازج مع صوص مميز.', sizes: [{ label: 'عادي', price: 9 }, { label: 'دبل', price: 13 }], mealPrice: 6, category: 'chicken' },
+                    { id: 'chicken-zinger', name: 'برجر زنجر', description: 'قطعة زنجر حارة ومقرمشة مع صوص خاص وخس داخل خبز طازج.', sizes: [{ label: 'عادي', price: 9 }, { label: 'دبل', price: 13 }], mealPrice: 6, category: 'chicken' },
+                    { id: 'shrimp-fries-s', name: 'شريمب فرايز صغير', price: 22, category: 'sides' },
+                    { id: 'shrimp-fries-l', name: 'شريمب فرايز كبير', price: 32, category: 'sides' },
+                    { id: 'chicken-fries-s', name: 'تشكن فرايز صغير', price: 15, category: 'sides' },
+                    { id: 'chicken-fries-l', name: 'تشكن فرايز كبير', price: 22, category: 'sides' },
+                    { id: 'cup-fries', name: 'كوب فرايز', price: 4, category: 'sides' },
+                    { id: 'sauce-1', name: 'صوص سبايسي', price: 2, category: 'sauces' },
+                    { id: 'sauce-2', name: 'صوص أيلفن', price: 2, category: 'sauces' },
+                    { id: 'sauce-3', name: 'صوص فرايز', price: 2, category: 'sauces' },
+                    { id: 'sauce-4', name: 'صوص جبنة', price: 2, category: 'sauces' },
+                    { id: 'dessert-1', name: 'كوكيز', price: 6, category: 'desserts' },
+                    { id: 'drink-1', name: 'مشروب غازي', price: 2, category: 'drinks' },
+                    { id: 'drink-2', name: 'سن توب', price: 2, category: 'drinks' },
+                    { id: 'drink-3', name: 'ماء', price: 1, category: 'drinks' },
+                ],
+                workingHours: [
+                    { day: 'الجمعة', hours: '4:00 PM – 4:00 AM' },
+                    { day: 'السبت', hours: '1:00 PM – 4:00 AM' },
+                    { day: 'الأحد', hours: '1:00 PM – 4:00 AM' },
+                    { day: 'الاثنين', hours: '1:00 PM – 4:00 AM' },
+                    { day: 'الثلاثاء', hours: '1:00 PM – 4:00 AM' },
+                    { day: 'الأربعاء', hours: '1:00 PM – 4:00 AM' },
+                    { day: 'الخميس', hours: '1:00 PM – 4:00 AM' },
+                ],
+                filteredItems() {
+                    return this.menuItems.filter(i => i.category === this.activeCategory);
+                },
+                addToCart(item, size = null, isMeal = false) {
+                    const cartId = `${item.id}-${size?.label || 'default'}-${isMeal ? 'meal' : 'no-meal'}`;
+                    const existing = this.cart.find(i => i.cartId === cartId);
+                    
+                    if (existing) {
+                        existing.quantity++;
+                    } else {
+                        this.cart.push({
+                            ...item,
+                            cartId: cartId,
+                            selectedSize: size,
+                            isMeal: isMeal,
+                            quantity: 1
+                        });
+                    }
+
+                    // Show notification
+                    this.notification.message = `تم اضافة ${item.name} الي السلة`;
+                    this.notification.show = true;
+                    setTimeout(() => this.notification.show = false, 3000);
+                },
+                removeFromCart(id) {
+                    this.cart = this.cart.filter(i => i.cartId !== id);
+                },
+                updateQty(id, delta) {
+                    const item = this.cart.find(i => i.cartId === id);
+                    if (item) {
+                        item.quantity = Math.max(1, item.quantity + delta);
+                    }
+                },
+                itemTotal(item) {
+                    const basePrice = item.selectedSize?.price || item.price || 0;
+                    const mealAddon = item.isMeal ? (item.mealPrice || 0) : 0;
+                    return (basePrice + mealAddon) * item.quantity;
+                },
+                calculateSubtotal() {
+                    return this.cart.reduce((acc, item) => acc + this.itemTotal(item), 0);
+                },
+                calculateTotal() {
+                    return this.calculateSubtotal() + (this.orderType === 'delivery' ? 10 : 0);
+                },
+                cartItemsCount() {
+                    return this.cart.reduce((acc, item) => acc + item.quantity, 0);
+                },
+                sendToWhatsApp() {
+                    if (!this.customerName.trim()) {
+                        alert('فضلاً ادخل الاسم لإتمام الطلب');
+                        return;
+                    }
+
+                    const itemsText = this.cart.map(item => 
+                        `- ${item.name} ${item.selectedSize ? `(${item.selectedSize.label})` : ''} ${item.isMeal ? '+ وجبة' : ''} [${item.quantity}×]`
+                    ).join('\n');
+
+                    const message = `*طلب جديد من Eleven Burger*\n\n` +
+                        `*الاسم:* ${this.customerName}\n` +
+                        `*الطلب:*\n${itemsText}\n\n` +
+                        (this.orderNotes ? `*ملاحظات:* ${this.orderNotes}\n\n` : '') +
+                        `*نوع الاستلام:* ${this.orderType === 'delivery' ? 'توصيل للمنزل' : 'استلام من الفرع'}\n` +
+                        `*المجموع:* ${this.calculateTotal()} ريال\n\n` +
+                        `شكراً لكم!`;
+
+                    window.open(`https://wa.me/966557464499?text=${encodeURIComponent(message)}`, '_blank');
+                }
+            }
+        }
+    </script>
+</body>
+</html>
